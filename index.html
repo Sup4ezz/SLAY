@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="SLAY — маленькое место для больших добрых слов.">
+  <title>SLAY — чат добра</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#10130f;--panel:#171c17;--panel2:#1d241d;--line:#2a332a;--text:#f2f5ed;--muted:#9aa596;--green:#c7f36b;--green2:#a9d94f;--pink:#f1a6c8;--radius:22px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#26321f 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px;min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr) 285px;gap:18px}
+    .panel{background:rgba(23,28,23,.94);border:1px solid var(--line);border-radius:var(--radius)}
+    .sidebar{padding:22px 16px;display:flex;flex-direction:column;min-height:calc(100vh - 44px)}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 26px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:#182012;display:grid;place-items:center;font-weight:900;font-size:20px;transform:rotate(-7deg)}.brand-name{font:800 21px Manrope;letter-spacing:-1px}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
+    .nav-label{font-size:10px;letter-spacing:1.6px;color:#778373;font-weight:800;padding:12px 10px}.room{width:100%;border:0;background:transparent;color:#b9c3b4;padding:11px 12px;border-radius:13px;display:flex;align-items:center;gap:11px;text-align:left;margin:2px 0;font-weight:600}.room:hover,.room.active{background:#293326;color:var(--green)}.room-icon{width:28px;text-align:center;font-size:17px}.room-count{margin-left:auto;font-size:11px;color:#819078}.sidebar-bottom{margin-top:auto;padding:18px 8px 2px}.profile{display:flex;align-items:center;gap:10px;padding:12px;background:#202820;border:1px solid #303b2e;border-radius:16px}.avatar{width:36px;height:36px;border-radius:13px;background:#e6b7a1;color:#3b2920;display:grid;place-items:center;font-weight:800;flex:none}.profile strong{display:block;font-size:13px}.profile small{color:var(--muted);font-size:11px}
+    .main{display:flex;flex-direction:column;min-height:calc(100vh - 44px);overflow:hidden}.topbar{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--green);font-weight:800;text-transform:uppercase}.topbar h1{font:800 23px Manrope;letter-spacing:-.7px;margin:5px 0 0}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{width:39px;height:39px;border-radius:13px;border:1px solid var(--line);background:#202720;color:#dce5d6}.online{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #c7f36b88}
+    .welcome{margin:20px 24px 4px;padding:18px 20px;border-radius:18px;background:linear-gradient(110deg,#2c3a24,#202b20);border:1px solid #43513a;display:flex;justify-content:space-between;align-items:center;gap:12px}.welcome h2{font:800 16px Manrope;margin:0 0 5px}.welcome p{font-size:12px;color:#c0cdb7;margin:0;line-height:1.5}.welcome-mark{font-size:27px}
+    .messages{padding:20px 25px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:18px;min-height:300px}.day{text-align:center;color:#71806d;font-size:10px;font-weight:800;letter-spacing:1.5px;margin:4px 0}.message{display:flex;gap:11px;max-width:78%;animation:appear .2s ease}.message.mine{align-self:flex-end;flex-direction:row-reverse}.message .avatar{width:34px;height:34px;border-radius:12px;font-size:12px}.bubble-wrap{min-width:0}.meta{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:11px;color:var(--muted)}.mine .meta{justify-content:flex-end}.meta strong{color:#e6eddf;font-size:12px}.bubble{background:#222a22;border:1px solid #303a30;padding:11px 14px;border-radius:4px 16px 16px 16px;font-size:13px;line-height:1.55;color:#e5ebe0;overflow-wrap:anywhere}.mine .bubble{background:#344329;border-color:#485c39;border-radius:16px 4px 16px 16px}.composer{padding:16px 22px 21px;border-top:1px solid var(--line)}.compose-box{display:flex;align-items:center;gap:10px;background:#202720;border:1px solid #364034;border-radius:17px;padding:8px 9px 8px 15px}.compose-box:focus-within{border-color:#829e5c;box-shadow:0 0 0 3px #c7f36b12}.compose-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:13px;padding:9px 0}.compose-box input::placeholder{color:#7f8a7b}.send{border:0;border-radius:12px;background:var(--green);color:#172012;font-weight:800;padding:11px 16px;font-size:12px}.send:hover{background:#d8ff87}.hint{font-size:10px;color:#788474;margin:9px 4px 0}
+    .rightbar{padding:20px 17px;display:flex;flex-direction:column;gap:18px;min-height:calc(100vh - 44px)}.side-title{font:800 13px Manrope;margin:2px 0 13px}.prompt-card{background:#222a20;border:1px solid #35412e;border-radius:17px;padding:15px}.prompt-tag{font-size:9px;letter-spacing:1.4px;color:var(--green);font-weight:800}.prompt-card p{font:700 14px/1.5 Manrope;margin:10px 0 14px}.soft-btn{border:1px solid #536348;background:#2d3928;color:#d7e9c5;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:700}.soft-btn:hover{background:#3a4b31}.people{display:flex;flex-direction:column;gap:13px}.person{display:flex;align-items:center;gap:10px}.person .avatar{width:32px;height:32px;border-radius:11px;font-size:11px}.person strong{display:block;font-size:11px}.person small{color:var(--muted);font-size:10px}.person-status{margin-left:auto;width:6px;height:6px;border-radius:50%;background:#a9d94f}.rules{padding:14px;border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:11px;line-height:1.6}.rules strong{color:#e5ecdf;display:block;margin-bottom:5px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#e2f5c7;color:#1b2815;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    @media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.rightbar{display:none}}@media(max-width:680px){.app{display:block;padding:9px}.sidebar{min-height:0;padding:12px;margin-bottom:9px}.brand{padding:2px 5px 12px}.sidebar .nav-label,.sidebar-bottom{display:none}.rooms{display:flex;overflow:auto;gap:5px}.room{width:auto;white-space:nowrap;padding:9px 11px}.room-count{display:none}.main{min-height:calc(100vh - 125px)}.topbar{padding:17px}.topbar h1{font-size:19px}.online{display:none}.welcome{margin:12px 12px 0;padding:14px}.messages{padding:17px 13px}.message{max-width:94%}.composer{padding:12px}.send{padding:11px 12px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar panel">
+      <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">SLAY</div><div class="brand-sub">место для хороших людей</div></div></div>
+      <div class="nav-label">ТВОИ КОМНАТЫ</div>
+      <nav class="rooms" id="rooms">
+        <button class="room active" data-room="general"><span class="room-icon">☀</span> Добрый чат <span class="room-count">12</span></button>
+        <button class="room" data-room="support"><span class="room-icon">♡</span> Поддержка</button>
+        <button class="room" data-room="ideas"><span class="room-icon">✳</span> Идеи и вдохновение</button>
+        <button class="room" data-room="random"><span class="room-icon">✦</span> Просто поболтать</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile"><div class="avatar">Я</div><div><strong>Гость SLAY</strong><small>здесь, чтобы делиться добром</small></div></div></div>
+    </aside>
+    <main class="main panel">
+      <header class="topbar"><div><div class="eyebrow">СООБЩЕСТВО ДОБРА</div><h1 id="roomTitle">Добрый чат</h1></div><div class="top-actions"><div class="online"><span class="dot"></span> уютная атмосфера</div><button class="icon-btn" id="clearBtn" title="Очистить мои сообщения" aria-label="Очистить мои сообщения">↺</button></div></header>
+      <section class="welcome"><div><h2>Рады, что ты здесь.</h2><p>Иногда одно доброе слово меняет чей-то день. Начни с малого.</p></div><div class="welcome-mark">🌱</div></section>
+      <section class="messages" id="messages" aria-live="polite"></section>
+      <form class="composer" id="composer"><div class="compose-box"><input id="messageInput" maxlength="500" autocomplete="off" placeholder="Напиши что-нибудь доброе..." aria-label="Текст сообщения"><button class="send" type="submit">Отправить ↗</button></div><div class="hint">Будь собой. Будь добр. До 500 символов.</div></form>
+    </main>
+    <aside class="rightbar panel">
+      <section><h2 class="side-title">Добро дня</h2><div class="prompt-card"><div class="prompt-tag">МАЛЕНЬКОЕ НАПОМИНАНИЕ</div><p id="quote">Тебе не обязательно быть идеальным, чтобы делать чей-то день лучше.</p><button class="soft-btn" id="newQuote">Другая мысль ↗</button></div></section>
+      <section><h2 class="side-title">В комнате сейчас</h2><div class="people"><div class="person"><div class="avatar" style="background:#d9b6e8;color:#382344">А</div><div><strong>Алиса</strong><small>любит котиков</small></div><span class="person-status"></span></div><div class="person"><div class="avatar" style="background:#a8c9d8;color:#203640">М</div><div><strong>Макс</strong><small>делится музыкой</small></div><span class="person-status"></span></div><div class="person"><div class="avatar" style="background:#e7c68e;color:#49391e">Л</div><div><strong>Лера</strong><small>поддерживает всех</small></div><span class="person-status"></span></div></div></section>
+      <div class="rules"><strong>Наше простое правило</strong>Уважай других, не публикуй личные данные и не обесценивай чужие чувства. Здесь можно быть разными — и оставаться людьми.</div>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const starter = {
+      general:[
+        {name:'Алиса',initial:'А',color:'#d9b6e8',time:'сейчас',text:'Всем хорошего дня! Пусть сегодня случится что-нибудь приятное ☀'},
+        {name:'Макс',initial:'М',color:'#a8c9d8',time:'сейчас',text:'Небольшое напоминание: ты уже молодец, что справляешься со своим днём.'},
+        {name:'Лера',initial:'Л',color:'#e7c68e',time:'сейчас',text:'А я сегодня помогла соседке донести пакеты. Мелочь, а настроение поднялось.'}
+      ],
+      support:[{name:'Лера',initial:'Л',color:'#e7c68e',time:'сейчас',text:'Если день выдался тяжёлым — не нужно делать вид, что всё прекрасно. Можно просто выдохнуть. Мы рядом.'}],
+      ideas:[{name:'Макс',initial:'М',color:'#a8c9d8',time:'сейчас',text:'Идея дня: написать человеку, с которым давно не общался, и сказать, что вспомнил о нём.'}],
+      random:[{name:'Алиса',initial:'А',color:'#d9b6e8',time:'сейчас',text:'Важный вопрос: почему чай становится вкуснее, когда его пьёшь из любимой кружки?'}]
+    };
+    const titles={general:'Добрый чат',support:'Поддержка',ideas:'Идеи и вдохновение',random:'Просто поболтать'};
+    const quotes=['Тебе не обязательно быть идеальным, чтобы делать чей-то день лучше.','Доброта — это маленькое действие, которое может многое изменить.','Ты имеешь право на паузу. Отдых — тоже часть пути.','Иногда лучший подарок — просто внимательно выслушать.','Не сравнивай свой путь с чужим. У каждого свой темп.'];
+    let room='general';
+    let saved={};
+    try{saved=JSON.parse(localStorage.getItem('slay-messages')||'{}')}catch(e){saved={}}
+    function allMessages(){return saved[room]||starter[room]}
+    function render(){
+      document.getElementById('roomTitle').textContent=titles[room];
+      document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===room));
+      const root=document.getElementById('messages');root.innerHTML='<div class="day">СЕГОДНЯ · ДОБРЫЕ СЛОВА</div>';
+      allMessages().forEach(m=>{
+        const mine=m.mine===true;const el=document.createElement('article');el.className='message'+(mine?' mine':'');
+        const av=document.createElement('div');av.className='avatar';av.textContent=m.initial;av.style.background=m.color;av.style.color='#263022';
+        const wrap=document.createElement('div');wrap.className='bubble-wrap';
+        const meta=document.createElement('div');meta.className='meta';const name=document.createElement('strong');name.textContent=m.name;const time=document.createElement('span');time.textContent=m.time;meta.append(name,time);
+        const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;wrap.append(meta,bubble);el.append(av,wrap);root.append(el);
+      });
+      root.scrollTop=root.scrollHeight;
+    }
+    function persist(){try{localStorage.setItem('slay-messages',JSON.stringify(saved))}catch(e){toast('Не удалось сохранить сообщения в этом браузере')}}
+    function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+    document.getElementById('rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;room=b.dataset.room;render()});
+    document.getElementById('composer').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('messageInput');const text=input.value.trim();if(!text)return;const arr=saved[room]||[...starter[room]];const now=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});arr.push({name:'Ты',initial:'Я',color:'#c7f36b',time:now,text,mine:true});saved[room]=arr;persist();input.value='';render()});
+    document.getElementById('newQuote').addEventListener('click',()=>{let q=quotes[Math.floor(Math.random()*quotes.length)];document.getElementById('quote').textContent=q});
+    document.getElementById('clearBtn').addEventListener('click',()=>{if(!saved[room]||!saved[room].some(m=>m.mine)){toast('Твоих сообщений в этой комнате пока нет');return}saved[room]=saved[room].filter(m=>!m.mine);persist();render();toast('Твои сообщения очищены')});
+    render();
+  </script>
+</body>
+</html>
